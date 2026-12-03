@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-03
+
+- Adds the १३९ mark to every page (and e-mail)
+
 ## 1.0.0 - 2026-12-03
 
 First release of the new Lucifertech website for HOA boards and managers in the USA.

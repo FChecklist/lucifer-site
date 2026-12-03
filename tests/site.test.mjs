@@ -9,7 +9,8 @@ const BANNED = JSON.parse(Buffer.from('WyJDb3Jwb3JhdGUgVGFtYm9sYSIsIkhvdXNpZSIsI
 // any Devanagari character (the old mark), built from code points so this file stays ASCII
 const DEVANAGARI = new RegExp('[' + String.fromCharCode(0x0900) + '-' + String.fromCharCode(0x097f) + ']');
 const SKIP_DIRS = new Set(['.git', 'node_modules']);
-const TEXT = /\.(html|css|svg|txt|xml|json|md|mjs|js)$|^_headers$|^_redirects$/;
+// every file is scanned as text except known binary types, so a new file type (e.g. .webmanifest, .htm) cannot slip past
+const BINARY = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf|zip|gz)$/i;
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -24,7 +25,7 @@ const failures = [];
 const files = walk(root);
 for (const f of files) {
   const rel = f.slice(root.length + 1).replace(/\\/g, '/');
-  if (!TEXT.test(rel.split('/').pop())) continue;
+  if (BINARY.test(rel)) continue;
   const text = readFileSync(f, 'utf8');
   const lower = text.toLowerCase();
   for (const w of BANNED) if (lower.includes(w.toLowerCase())) failures.push(`banned word "${w}" in ${rel}`);

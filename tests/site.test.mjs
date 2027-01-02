@@ -69,6 +69,15 @@ for (const n of PAGES) {
 }
 // no e-mail templates in this repo (static site)
 
+// customer text: third person only, Florida focus, no unproven size or coverage claims
+for (const n of ['index.html', 'terms.html', 'privacy.html', 'llms.txt']) {
+  const raw = read(n);
+  const text = raw.replace(/<!--[\s\S]*?-->/g, ' ');
+  if (/\b(we|our|us)\b/.test(text) || /\b(We|Our)\b/.test(text)) failures.push(`first person (we/our/us) in ${n}`);
+  if (/50\+|50 states|over 50/i.test(text)) failures.push(`unproven team-size or coverage claim in ${n}`);
+}
+if (!read('index.html').includes('Florida') || !read('llms.txt').includes('Florida')) failures.push('Florida focus missing');
+
 if (failures.length) {
   console.error('FAIL\n' + failures.map((f) => ' - ' + f).join('\n'));
   process.exit(1);

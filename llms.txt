@@ -1,0 +1,23 @@
+# Lucifertech
+
+> Technology and process consulting for Florida homeowners associations (HOAs) and condominium associations.
+
+## What Lucifertech does
+
+- Designs custom processes and software tools around how an association actually works.
+- Sets them up and helps boards, managers and residents use them.
+- Maintains them as the association changes.
+
+## What Lucifertech does not do
+
+Lucifertech is not a community association manager. It does not handle association funds, prepare budgets, calculate statutory notice periods or quorum, or run meetings. The website is not legal, tax, accounting or financial advice.
+
+## Pages
+
+- [Home](https://lucifertech.com/)
+- [Privacy Policy](https://lucifertech.com/privacy)
+- [Terms of Use](https://lucifertech.com/terms)
+
+## Contact
+
+tina@lucifertech.com

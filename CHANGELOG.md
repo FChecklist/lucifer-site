@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 - 2027-01-02 (not yet deployed)
+
+- Home page, page metadata, structured data and legal-page descriptions now focus on Florida HOA and condominium associations.
+- Describes technology and process consulting only, and says it is not community association management.
+- Removes the team-size and all-states claims.
+- Customer text is in the third person.
+- Adds `llms.txt`; sitemap dates updated.
+
 ## 1.0.1 - 2026-12-03
 
 - Adds the १३९ mark to every page (and e-mail)
